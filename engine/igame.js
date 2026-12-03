@@ -283,7 +283,7 @@ function generateGame(rand, game, genre, forced=null,) {
 	
 	igame.metaMults = {
 		boredom: getGlobalBoredomMult(),
-		boredomCap: getGlobalBoredomCapIncrease(), 	// !!!! TODO update values in games generated for search
+		boredomCap: getGlobalBoredomCapIncrease(),
 		curiosity: getGlobalCuriosityMult(),
 		familiarity: getGlobalFamiliarityMult(),
 		activeSpeed: getGlobalActiveSpeedMult(),
@@ -720,8 +720,8 @@ function checkUpgradesIGame(igame) {
 }
 
 function hasAutoPrestige(igame, curLayerId) {
-	return true; // TODO devtest
-//	return ("l_ap" in igame.upgrades && igame.upgrades["l_ap"].bought > curLayerId);
+//	return true; // TODO devtest
+	return ("l_ap" in igame.upgrades && igame.upgrades["l_ap"].bought > curLayerId);
 }
 
 function prestigeIGame(igame, gameProgress) {
