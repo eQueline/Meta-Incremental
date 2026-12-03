@@ -14,6 +14,7 @@ class Upgrade {
 		this.obf = obf;
 
 		this.bought = 0;
+		this.hasLayoutUpdates = true;
 		this.generateHtml();
 		this.update();
 	}
@@ -92,6 +93,7 @@ class Upgrade {
 		if (!this.lock && !this.isCompleted() && this.canAfford()) {
 			this.resource[2] += this.getNextCost();
 			this.bought++;
+			this.hasLayoutUpdates = true;
 		}
 	}
 	
@@ -99,19 +101,26 @@ class Upgrade {
 		if (this.htmlButton == null) return;
 		const canAfford = this.canAfford();
 		const isCompleted = this.isCompleted();
-		if (isCompleted)
-			this.htmlButton.removeClass(this.colorScheme[0]).addClass(this.colorScheme[1]);
-		else
-			this.htmlButton.removeClass(this.colorScheme[1]).addClass(this.colorScheme[0]);
+		if (isCompleted) {
+		    if (this.htmlButton.hasClass(this.colorScheme[0]))
+			    this.htmlButton.removeClass(this.colorScheme[0]).addClass(this.colorScheme[1]);
+        }
+		else {
+		    if (this.htmlButton.hasClass(this.colorScheme[1]))
+			    this.htmlButton.removeClass(this.colorScheme[1]).addClass(this.colorScheme[0]);
+        }
 		this.htmlButton.prop("disabled", this.lock || !canAfford || isCompleted || this.obf);
 		if (this.obf) {
 			this.htmlButton.addClass("blur");
 		}
 		
-	this.htmlCost.text(`(${this.bought}) ${this.resourceName} cost: ${this.getNextCost()}`);
-		this.htmlName.text(this.getName());
-		this.htmlDesc.text(this.getDesc());
-		this.htmlEffDesc.html(this.getEffDesc());
+		if (this.hasLayoutUpdates) {
+		    this.hasLayoutUpdates = false;
+            this.htmlCost.text(`(${this.bought}) ${this.resourceName} cost: ${this.getNextCost()}`);
+            this.htmlName.text(this.getName());
+            this.htmlDesc.text(this.getDesc());
+            this.htmlEffDesc.html(this.getEffDesc());
+        }
 	}
 }
 
