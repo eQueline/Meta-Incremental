@@ -58,7 +58,7 @@ class Upgrade {
 	}
 	
 	canAfford() {
-		return this.getNextCost() <= this.resource[0];
+		return this.getNextCost() <= this.resource[1] - this.resource[2];
 	}
 	
 	generateHtml() {
@@ -113,4 +113,8 @@ class Upgrade {
 		this.htmlDesc.text(this.getDesc());
 		this.htmlEffDesc.html(this.getEffDesc());
 	}
+}
+
+function upgradeBoughtAmt(game, upgId) {
+    return upgId in game.upgrades ? game.upgrades[upgId].bought : 0;
 }

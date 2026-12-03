@@ -96,6 +96,45 @@ function createSwitch(id, labelText=null, callback=null) {
 	return container;
 }
 
+function createRadioButtons(id, labelText=null, buttonLabels=[], values=[], callback=null) {
+	let container = $("<div class=\"row\"></div>");
+	if (labelText != null) {
+        container.append($(`<p class="col-3 m-0 d-flex justify-content-center align-items-center">${labelText}</p>`));
+    }
+	let buttonContainer = $("<div></div>", {
+	    "id": id,
+	    "class": "col-9 btn-group",
+	    "role": "group",
+	})
+	container.append(buttonContainer);
+
+	for (let i=0; i<buttonLabels.length; i++) {
+        let input = $("<input></input>", {
+            "id": `${id}_${i}`,
+            "name": `${id}_group`,
+            "class": "btn-check",
+            "type": "radio",
+            "autocomplete": "off",
+            "value": values[i],
+            on: {change: callback}
+        });
+        buttonContainer.append(input);
+
+        let label = $("<label></label>", {
+            "class": "btn btn-outline-primary",
+            "for": `${id}_${i}`,
+            "html": buttonLabels[i]
+        });
+        buttonContainer.append(label);
+	}
+	return container;
+}
+
+function setRadioState(id, state, scope=null) {
+    if (scope == null) scope = $(this);
+    $(`#${id} input[value=${state}]`, scope)[0].checked = true;
+}
+
 function createModal(title, body, dismissText="Cancel") {
 	const modal = $(`
 	<div class="modal fade" tabindex="-1" aria-hidden="true">

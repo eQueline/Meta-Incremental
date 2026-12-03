@@ -82,13 +82,13 @@ function render(game, delta) {
 	
 	IGameRender(game);
 	updateBCUpgradesView(game);
-	$("#t1").prop("disabled", game.igames.filter((a)=>!(a.abandoned || a.completed)).length >= game.igameSlots);
+	$("#discover_btn").prop("disabled", game.igames.filter((a)=>!(a.abandoned || a.completed)).length >= game.igameSlots);
 }
 
-function progressIGames(delta) {
+function progressIGames(game, delta) {
 	game.igames.forEach((igame)=>{
 		progressIGame(game, igame, delta * gs);
-		calculateIGameStats(igame);
+		calculateIGameStats(game, igame);
 		checkUpgradesIGame(igame);
 		if (igame.completed || igame.abandoned) {
             if (!game.genres.has("Simulator") && igame.genre == "Simulator") game.genres.add("Simulator");
@@ -107,7 +107,7 @@ function progressIGames(delta) {
     
 	game.stats.boredom[1] = game.igames.reduce((a,b)=>a+b.boredomGained, 0)
 	//game.stats.boredom[2] = [...game.upgrades.b].reduce((a,b)=>a+BOREDOM_UPGRADES[b].cost, 0)
-	game.stats.boredom[0] = game.stats.boredom[1] - game.stats.boredom[2] + 0;
+	game.stats.boredom[0] = game.stats.boredom[1] - game.stats.boredom[2];
 	
 	game.stats.curiosity[1] = game.igames.reduce((a,b)=>a+b.curiosityGained, 0);
 	//game.stats.curiosity[2] = [...game.upgrades.c].reduce((a,b)=>a+CURIOSITY_UPGRADES[b].cost, 0)
@@ -116,10 +116,8 @@ function progressIGames(delta) {
 	game.stats.mastery[0] = game.igames.reduce((a,b)=>a+b.gameProgress[0]/b.gameProgress[1], 0) * 100;
 }
 
-function refreshGames(rand) {
-	//game.nextGames = [generateGame(game, "Roguelite")];
-	//return;
-	
+function refreshGames(game) {
+	rand = game.igameSeed;
 	game.nextGames = [];
 	rand = randGen(rand*999999999);
 	if (game.igames.length == 0) {
@@ -146,15 +144,15 @@ function refreshGames(rand) {
 	    let newGenres = Array.from(allGenres.difference(game.genres));
 	    if (newGenres.length > 0)
 	        game.nextGames.push(generateGame(rand, game, newGenres[Math.floor(rand() * newGenres.length)]));
-		for (let i=0; i<game.igameDiscoveryCount-game.nextGames.length; i++) {
+		for (let i=0; i<game.igameDiscoveryCount-(newGenres.length > 0 ? 1: 0); i++) {
 			game.nextGames.push(generateGame(rand, game, GENRES[Math.floor(rand() * GENRES.length)]));
 			//game.nextGames.push(generateGame(rand, game, GENRES[Math.floor(Math.random() * 3)]));
 		}
 	}
 }
 
-function searchIGame() {
-    refreshGames(game.igameSeed);
+function searchIGame(game) {
+    refreshGames(game);
 	const body = $("<div class=\"row gx-4 gy-4\"></div>");
 	if (!game.tutorials.discovery) {
 	    body.append("<p>Could only find this one for now. Let's try it! Looking forward to completing it.</p>")
@@ -171,7 +169,7 @@ function searchIGame() {
 			on: {
 				click: ()=>{
 				    game.tutorials.discovery = true;
-					addIGame(igame);
+					addIGame(game, igame);
 					game.igameSeed = game.rand();
 					modal.hide();
 				}
@@ -192,18 +190,11 @@ function searchIGame() {
 	const modal = createModal("Choose the next game:", body);
 }
 
-/*function generateIGame(genre) {
-	let igame = generateGame(game, genre);
-	let igameContainer = getIGameCardHTML(igame);
-	$("#igames").append(igameContainer);
-	showDetails(igame);
-}*/
-
 function generateTestGames(seed, amt, genre, force=null) {
     let rand = [randGen(seed), randGen(seed), randGen(seed)];
     for (let i=0; i<amt; i++) {
-//		addIGame(generateGame(rand, game, "Idle", null));
-//		addIGame(generateGame(rand[Math.floor(i/(testAmt/3))], game, "Simulator", force
+//		addIGame(game, generateGame(rand, game, "Idle", null));
+//		addIGame(game, generateGame(rand[Math.floor(i/(testAmt/3))], game, "Simulator", force
 //      {
 //			layers: 4,
 //			layerStart: 4,
@@ -212,80 +203,85 @@ function generateTestGames(seed, amt, genre, force=null) {
 //			idleSpeed: 2.15,
 //			boredomMult: 0.0025,
 //		}));
-//        addIGame(generateGame(rand[Math.floor(i/(testAmt/3))], game, "Idle", force
+//        addIGame(game, generateGame(rand[Math.floor(i/(testAmt/3))], game, "Idle", force
 //      {
 //			layers: 5,
 //		}));
-        addIGame(generateGame(rand[Math.floor(i/(amt/3))], game, genre, force));
+        addIGame(game, generateGame(rand[Math.floor(i/(amt/3))], game, genre, force));
 	}
 }
 
-function addIGame(igame) {
+function addIGame(game, igame) {
 	game.igames.push(igame)
-	let igameContainer = getIGameCardHTML(igame);
+	let igameContainer = getIGameCardHTML(game, igame);
 	$("#igames").append(igameContainer);
 	showDetails(igame);
 }
 
-function getGlobalBoredomMult() {
+function getGlobalBoredomMult(game) {
 	let mult = 1.0;
 	if ("c_gl" in game.upgrades)
 		mult *= game.upgrades["c_gl"].getEffect();
 	return mult;
 }
-function getGlobalBoredomCapIncrease() {
+function getGlobalBoredomCapIncrease(game) {
 	let increase = 0.0;
 	if ("b_ss" in game.upgrades)
 		increase += 20 * game.upgrades["b_ss"].bought;
 	return increase;
 }
-function getGlobalCuriosityMult() {
+function getGlobalCuriosityMult(game) {
 	let mult = 1.0;
 	if ("b_dte" in game.upgrades)
 		mult *= game.upgrades["b_dte"].getEffect();
 	return mult;
 }
-function getGlobalFamiliarityMult() {
+function getGlobalFamiliarityMult(game) {
 	let mult = 1.0;
     if ("b_mc" in game.upgrades)
 		mult *= game.upgrades["b_mc"].getEffect();
 	return mult;
 }
-function getGlobalIdleSpeedMult() {
+function getGlobalIdleSpeedMult(game) {
 	let mult = 1.0;
 	return mult;
 }
-function getGlobalActiveSpeedMult() {
+function getGlobalActiveSpeedMult(game) {
 	let mult = 1.0;
 	return mult;
 }
-function getGlobalIdleSpendMult() {
+function getGlobalIdleSpendMult(game) {
 	let mult = 1.0;
 	return mult;
 }
 
-let game;
+//let game;
 function init() {
-    game = {};
-	game.paused = false;
+    const game = {};
+    game.fps = 30;
+
 	game.rand = randGen();
 	game.igameSeed = randGen()();
-	let stats = {};
-	stats.boredom = [0.0, 0.0, 0.0]; // total, gained, spent
-	stats.boredomThreshold = 5;
-	stats.curiosity = [0.0, 0.0, 0.0];
-	stats.mastery = [0];
-	game.stats = stats;
-	game.igameDiscoveryCount = 3;
-	game.igames = igames;
-	game.upgrades = {}
+	game.stats = {
+	    boredom: [0.0, 0.0, 0], // total, gained, spent
+//	    boredom: [0.0, 0.0, -600.0], // total, gained, spent TODO dev
+	    boredomThreshold: 5,
+	    curiosity: [0.0, 0.0, 0.0],
+	    mastery: [0],
+	}
+
 	game.genres = new Set();
+	game.igames = igames;
+	game.igameActiveSlots = 1;
 	game.igameSlots = 1;
-	game.activeLimit = 1000;
+	game.igameDiscoveryCount = 3;
+
+	game.upgrades = {}
 	game.bc = false;
 
 	game.tutorials = {
 	    all: false,
+//	    all: true, // TODO dev
 	    intro: false,
 	    discovery: false,
 	    firstGame: false,
@@ -294,28 +290,35 @@ function init() {
 	    bc: false,
 	}
 
-	//refreshGames();
+	$(document).on("click", "#discover_btn", ()=>{searchIGame(game);});
 
 	requestAnimationFrame((ts) => {gameLoop(ts, null, game);});
 }
 
 gs = 1;
-let testAmt = 90;
+//gs = 20; // TODO dev
 let autoPlay = false;
-let autoInit = false;
-function gameLoop(ts, lastTime, game) {
-	if (lastTime === undefined) lastTime = ts;
-	const delta = ts - lastTime;
-	lastTime = ts;
 
+let testAmt = 90;
+let simAutoPlay = false;
+let simInit = false;
+function performAutoPlay(game) {
 	if (autoPlay) {
+	    for (let i=0; i<game.igames.length; i++) {
+	        let g = game.igames[i];
+            if (g.completed || g.abandoned && !canIGameIdle(g)) continue;
+            autoStrategyNaive(game, i);
+	    }
+	}
+
+	if (simAutoPlay) {
 		for (let i=0; i<testAmt; i++) {
 		    if (i<testAmt/3) autoStrategyWorst(game, i);
 			if (i>=testAmt/3 && i<testAmt/3*2) autoStrategyNaive(game, i);
 			if (i>=testAmt/3*2 && i<testAmt) autoStrategyBest(game, i);
         }
 		if (game.igames.filter((a)=>!(a.abandoned || a.completed) || canIGameIdle(a)).length == 0) {
-			autoPlay = false;
+			simAutoPlay = false;
 			let strats = [];
 			for (let gIdx=0; gIdx<testAmt/3; gIdx++) {
 			    let stratRes = [game.igames[testAmt/3*2 + gIdx].gameProgress[0]];
@@ -335,33 +338,9 @@ function gameLoop(ts, lastTime, game) {
             console.log(strats.join("\n"));
 		}
 	}
-	
-	
-	progressIGames(Math.min(delta, 20));
-	if (!game.bc & game.stats.boredom[0] >= 100) {
-		$("#main_tab_bc_upgrades").removeClass("blur").prop("disabled", false);
-		game.bc = true;
-	}
-    if ($("#b_upgrades").children().length == 0) {
-		createBoredomUpgradesHTML(game, $("#b_upgrades"));
-		createCuriosityUpgradesHTML(game, $("#c_upgrades"));
-	}
-	
-	game.igameSlots = 1;
-	if ("c_igr" in game.upgrades && game.upgrades["c_igr"].bought > 0)
-	    game.igameSlots += 1; 
-	    
-    game.igameDiscoveryCount = 3;
-	if ("c_sc" in game.upgrades && game.upgrades["c_sc"].bought > 0)
-	    game.igameDiscoveryCount += 1;
 
-    game.activeLimit = 1;
-    if ("c_cf" in game.upgrades && game.upgrades["c_cf"].bought > 0)
-	    game.activeLimit += 1;
-	
-	
-	if (autoInit) {
-		autoInit = false;
+    if (simInit) {
+		simInit = false;
 		game.upgrades["b_scp"].bought = 1;
 //		game.upgrades["b_ss"].bought = 1; // BDCap
 //		game.upgrades["c_gl"].bought = 1; // BDR
@@ -375,14 +354,46 @@ function gameLoop(ts, lastTime, game) {
 //			idleSpeed: 2,
 //			boredomMult: 0.0025
 //		});
-		autoPlay = true;
+		simAutoPlay = true;
 	}
-	render(game, delta);
-	if (stop) return;
-	
-	requestAnimationFrame((ts) => {gameLoop(ts, lastTime, game);});
-	
 }
-let stop = false;
+
+function processUnlocks(game) {
+	if (!game.bc & game.stats.boredom[0] >= 100) {
+		$("#main_tab_bc_upgrades").removeClass("blur").prop("disabled", false);
+		game.bc = true;
+	}
+    if ($("#b_upgrades").children().length == 0) {
+		createBoredomUpgradesHTML(game, $("#b_upgrades"));
+		createCuriosityUpgradesHTML(game, $("#c_upgrades"));
+	}
+
+	game.igameSlots = 1;
+	if (upgradeBoughtAmt(game, "c_igr") > 0)
+	    game.igameSlots += 1;
+
+    game.igameDiscoveryCount = 3;
+	if (upgradeBoughtAmt(game, "c_sc") > 0)
+	    game.igameDiscoveryCount += 1;
+
+    game.igameActiveSlots = 1;
+    if (upgradeBoughtAmt(game, "c_cf") > 0)
+	    game.igameActiveSlots += 1;
+}
+
+function gameLoop(ts, lastTime, game) {
+	if (lastTime == null) lastTime = ts;
+    requestAnimationFrame((ts) => {gameLoop(ts, lastTime, game);});
+
+	const delta = ts - lastTime;
+	if (delta <= 1000 / game.fps) return;
+	lastTime = ts;
+
+	progressIGames(game, Math.min(delta, 100));
+	processUnlocks(game);
+	performAutoPlay(game);
+
+	render(game, delta);
+}
 
 init();

@@ -6,7 +6,7 @@ let details = null;
 function setIGFinished() {
 	igame = {"id":`ig${igames.length+1}`,"name":"Underground Factories RPG","activeSpeed":3.208748381789648,"idleSpeed":1.0184922518315616,"idleSpeedRatio":0.991585718970645,"idleBankRatio":0.7326238515097157,"idleStart":15,"stepProgress":[0,11.63593361623221],"layers":[[0,5],[0,7],[0,9]],"layerSpeed":[1.0736845903438565,1.1958837433355856,1.5374328028438475],"layerFamiliarity":[1,15,200,2500,30000,150000,1000000,6000000,50000000],"layerCuriosity":[1,1,1,1,1,1,1,1],"gameProgress":[0,355],"boredomMult":0.003980894283279744,"upgrades":{"l1_ap":{"name":"Auto-prestige layer 1","desc":"Automate that before it becomes a chore.","eff_desc":"Prestige Layer 1 will prestige automatically.","cost":10},"fg_1":{"name":"Launch tutorial","desc":"Should not have skipped that, i guess.","effect":2.078591508467868,"eff_desc":"Increase Familiarity gain x2.08.<br/><b>Retroactive</b>","cost":35},"l2_ap":{"name":"Auto-prestige layer 2","desc":"Obviously i need that, too.","eff_desc":"Prestige Layer 2 will prestige automatically.","cost":85},"bdr_2":{"name":"Refresh the page","desc":"Oh there was an update, neat.","effect":1.2217932499178747,"eff_desc":"Reduce Boredom gain x1.22.<br/><b>Retroactive</b>","cost":100},"spd_3":{"name":"Hold down the spacebar","desc":"Oldest trick in the book.","effect":1.5284296630325571,"eff_desc":"Increase all speed x1.53.","cost":185},"fg_4":{"name":"Switch to scientific notation","desc":"Why wasn't that the default option?","effect":1.758054345495572,"eff_desc":"Increase Familiarity gain x1.76.<br/><b>Retroactive</b>","cost":240},"spd_5":{"name":"Enter gift codes","desc":"A welcome bonus.","effect":1.4034087455044082,"eff_desc":"Increase all speed x1.40.","cost":310},"l3_ap":{"name":"Auto-prestige layer 3","desc":"Almost there.","eff_desc":"Prestige Layer 3 will prestige automatically.","cost":645},"fg_6":{"name":"Learn shortcuts","desc":"My keys are hot now.","effect":1.8016756839217574,"eff_desc":"Increase Familiarity gain x1.80.<br/><b>Retroactive</b>","cost":925},"spd_7":{"name":"Read the wiki","desc":"The optimal strategy changed. Again.","effect":1.6709846704702045,"eff_desc":"Increase all speed x1.67.","cost":2770}},"boughtUpgrades":new Set(),"active":false,"idle":false,"completed":false,"abandoned":false,"canPrestige":false,"autoPrestige":true,"canUpgrade":false,"canUpgradeSet":new Set(),"familiarity":0,"curiosityGained":0,"boredomGained":0.00877898371160772,"played":0,"idled":0,"penalty":0,"metaMults":{"boredom":1,"boredomCap":1,"curiosity":1,"familiarity":1,"idleSpeed":1,"idleSpend":1,"activeSpeed":1},"boredomCap":51,"auto":{"pauseFam":false,"autoFam":false}}
 	igames.push(igame);
-	igameContainer = getIGameCardHTML(igame);
+	igameContainer = getIGameCardHTML(game, igame);
 	$("#igames").append(igameContainer);
 	showDetails(igame);
 }
@@ -14,216 +14,9 @@ function setIGFinished() {
 function setIGFinished2() {
 	igame = {"id":`ig${igames.length+1}`,"name":"Super Animals Layers","activeSpeed":2.1937732330945003,"idleSpeed":1.5108584749759395,"idleSpeedRatio":2.0093315786853463,"idleBankRatio":1.7846151946225621,"idleStart":30,"stepProgress":[0,10.991443414271535],"layers":[[0,5],[0,6],[0,8],[0,9]],"layerSpeed":[1.062269735175495,1.1802245381288174,1.5565900889485436,3.610256146216799],"layerFamiliarity":[8,25,350,5000,30000,225000,1200000],"layerCuriosity":[0.5,0.75,1,1.5,2,2.5,3],"gameProgress":[0,2435],"boredomMult":0.011455680412739274,"upgrades":{"fg_1":{"name":"Launch tutorial","desc":"Should not have skipped that, i guess.","effect":2.1220300684973132,"eff_desc":"Increase Familiarity gain x2.12.<br/><b>Retroactive</b>","cost":55},"l1_ap":{"name":"Auto-prestige layer 1","desc":"Automate that before it becomes a chore.","eff_desc":"Prestige Layer 1 will prestige automatically.","cost":80},"off_2":{"name":"Automation upgrades","desc":"It plays itself. As it should.","effect":1.2003725705612864,"eff_desc":"Faster idle spending x1.20.","cost":215},"fg_3":{"name":"Switch to scientific notation","desc":"Why wasn't that the default option?","effect":1.9689154715497459,"eff_desc":"Increase Familiarity gain x1.97.<br/><b>Retroactive</b>","cost":375},"l2_ap":{"name":"Auto-prestige layer 2","desc":"Obviously i need that, too.","eff_desc":"Prestige Layer 2 will prestige automatically.","cost":505},"bdr_4":{"name":"Refresh the page","desc":"Oh there was an update, neat.","effect":1.3977424880479998,"eff_desc":"Reduce Boredom gain x1.40.<br/><b>Retroactive</b>","cost":530},"off_5":{"name":"Set an alarm","desc":"Checking back at optimal time.","effect":1.8623594648660986,"eff_desc":"Faster idle spending x1.86.","cost":895},"l3_ap":{"name":"Auto-prestige layer 3","desc":"Almost there.","eff_desc":"Prestige Layer 3 will prestige automatically.","cost":4190},"spd_6":{"name":"Hold down the spacebar","desc":"Oldest trick in the book.","effect":1.380479916256507,"eff_desc":"Increase all speed x1.38.","cost":4635},"off_7":{"name":"Offline achievements","desc":"You unlocked: \"Wasn't Even Here\".","effect":1.2265439721878502,"eff_desc":"Faster idle spending x1.23.","cost":8370},"l4_ap":{"name":"Auto-prestige layer 4","desc":"Wait, there's more?","eff_desc":"Prestige Layer 4 will prestige automatically.","cost":34910}},"boughtUpgrades":new Set(),"active":false,"idle":false,"completed":false,"abandoned":false,"canPrestige":false,"autoPrestige":true,"canUpgrade":false,"canUpgradeSet":new Set(),"familiarity":0,"curiosityGained":0,"boredomGained":0.012028464433376239,"played":0,"idled":0,"penalty":0,"metaMults":{"boredom":1,"boredomCap":1,"curiosity":1,"familiarity":1,"idleSpeed":1,"idleSpend":1,"activeSpeed":1},"boredomCap":201,"auto":{"pauseFam":false,"autoFam":false}}
 	igames.push(igame);
-	igameContainer = getIGameCardHTML(igame);
+	igameContainer = getIGameCardHTML(game, igame);
 	$("#igames").append(igameContainer);
 	showDetails(igame);
-}
-
-const UPGRADES = {
-	"l_ap": {
-		name_desc: [
-			["Auto-prestige layer 1", "Automate that before it becomes a chore."],
-			["Auto-prestige layer 2", "Obviously i need that, too."],
-			["Auto-prestige layer 3", "Almost there."],
-			["Auto-prestige layer 4", "Wait, there's more?"],
-			["Auto-prestige layer 5", "Surely the last one..."],
-			["Auto-prestige layer 6", "...It was not."],
-			["Auto-prestige layer 7", "This is becoming ridiculous."],
-			["Auto-prestige layer 8", "Another one."],
-			["Auto-prestige layer 9", "And another one."],
-			["Auto-prestige layer 10", "it dont stop."],
-			["Auto-prestige layer 11", "Digging down."],
-			["Auto-prestige layer 12", "At this point i'm just watching"],
-		],
-		eff_desc: "Layer will prestige automatically.",
-	},
-	"fg": {
-		name_desc: [
-			["Launch tutorial", "Should not have skipped that, i guess."],
-			["Switch to scientific notation", "Why wasn't that the default option?"],
-			["Learn shortcuts", "My keys are hot now."],
-			["Study achievements", "Technically not Meta-gaming."],
-		],
-		eff_desc: "Increase Familiarity gain x%%.<br><b>Retroactive</b>",
-		band: [1.35, 0.05]
-	},
-	"bdr": {
-		name_desc: [
-			["Refresh the page", "Oh there was an update, neat."],
-			["Enable the news ticker", "Those are HILARIOUS!"],
-			["Toggle dark mode", "My eyes!"],
-			["Stare at the progress bar", "It's moving... Slowly..."],
-		],
-		eff_desc: "Reduce Boredom gain x%%.<br><b>Retroactive</b>",
-		band: [1.2, 0.025]
-	},
-	"spd": {
-		name_desc: [
-			["Hold down the spacebar", "Oldest trick in the book."],
-			["Enter gift codes", "A welcome bonus."],
-			["Close other tabs", "More RAM, more speed."],
-			["Read the wiki", "The optimal strategy changed. Again."],
-		],
-		eff_desc: "Increase all speed x%%.",
-		band: [1.3, 0.05]
-	},
-	"off": {
-		name_desc: [
-			["Automation upgrades", "It plays itself. As it should."],
-			["Set an alarm", "Checking back at optimal time."],
-			["Offline achievements", "You unlocked: \"Wasn't Even Here\"."],
-			["Change system time", "Nobody will notice."]
-		],
-		eff_desc: "Faster idle spending x%%.",
-		band: [1.6, 0.4]
-	}
-}
-
-const GENRES = ["Simulator", "Idle", "Incremental", "Tycoon", "Roguelite"];
-/*
-Simulator	Low layer count		medium requirement		tame idle speed					balanced upgrades			Fast, Mastery farm
-Idle		Medium layer count	medium-low requirement	bonuses to idle speed and bank	same with upgrades			Medium Boredom farm
-Incremental	Big layer count		rising requirements		slight bias towards idle		more different upgrades		Medium Curiosity farm
-Tycoon		Medium layer count	higher requirements		slight bias towards active									
-Roguelite	few layers			high requirements 		no idle							more active upgrades
-*/
-const NAME_PREFIX = ["Last", "Amazing", "Random", "Galaxy", "Underground", "One More", "Space", "Hyper", "Ghost", "Way of", "Relics of", "Super", "Eternal", "Theory of"];
-const NAME_MIDDLE = ["Tower", "Animals", "Light", "Darkness", "Time", "Solar", "Automation", "Progress", "Magic", "Matter", "Antimatter", "City", "Factory", "Adventure", "Dice"];
-const NAME_SUFFIX = {
-	Idle: ["Idle", "Idling", "Progression", "Research", "Grinder", "Mining"],
-	Incremental: ["Incremental", "Dimensions", "Layers", "Levels", "Ascending", "Progression", "Evolutions", "Tree"],
-	Tycoon: ["Tycoon", "Evolution", "Life", "Inc.", "Industries", "Emperor", "Kingdom", "Business"],
-	Roguelite: ["Rogue", "Deckbuilding", "Survivor", "Adventure", "Lootboxes", "Loop", "Dungeon", "Loops"],
-	Simulator: ["Simulator", "Clicker", "RPG", "Hero", "Battles", "Factory", "Craft", "Merge"],
-}
-function getRandomName(genre=null) {
-	if (genre == null)
-		genre = GENRES[Math.floor(Math.random() * GENRES.length)];
-	let name = [
-		NAME_PREFIX[Math.floor(Math.random() * NAME_PREFIX.length)],
-		NAME_MIDDLE[Math.floor(Math.random() * NAME_MIDDLE.length)],
-		NAME_SUFFIX[genre][Math.floor(Math.random() * NAME_SUFFIX[genre].length)]
-	];
-	if (Math.random() < 0.25) name.shift();
-	return name.join(" ");
-}
-
-const GENRE_TEMPLATES = {
-	Simulator: {
-		activeSpeed: [4, 0.25],
-		idleSpeed: [2, 0.125],
-		idleSpeedRatio: [2.0, 0.1],
-		stepProgress: [16.4, 1.4],
-		layers: [4.3, 0.4],
-		layerStart: [4.5, 0.4],
-		layerStep: [3.3, 0.8],
-//		layerSpeedStart: [0.065, 0.0025],
-//		layerSpeedStep: [2.2, 0.075], // quadratic
-        layerSpeed: [0.15, 0.25, 0.4, 0.8, 1.2],
-		layerBonus: [1.2, 1.6, 2, 2.75, 4],
-		layerFamiliarity: [2, 10, 75, 2500, 30000, 150000, 1000000, 6000000, 50000000],
-		layerCuriosity: [1, 3, 8, 20, 60, 200],
-		curiosityMult: 0.2,
-		boredomMult: [0.0025, 0.0005],
-		boredomCap: 50,
-		idleThreshold: 15,
-		idleBankRatio: [0.85, 0.05],
-		idleStart: 0.0,
-		upgrades: ["fg", "spd", "bdr"],
-		upgradeAnchors: [0.1, 0.3, 0.6],
-	},
-	Idle: {
-		activeSpeed: [3.15, 0.05],
-		idleSpeed: [4.5, 0.1],
-		idleSpeedRatio: [3.5, 0.15],
-		stepProgress: [15.6, 1.2],
-		layers: [5.2, 0.5],
-		layerStart: [6.9, 0.85],
-		layerStep: [1.5, 0.3],
-//		layerSpeedStart: [0.065, 0.0025],
-//		layerSpeedStep: [2.75, 0.025], // quadratic
-        layerSpeed: [0.075, 0.15, 0.45, 0.8, 1.2, 1.5],
-		layerBonus: [1.15, 1.30, 2.25, 3.0, 4.0, 5.0],
-		layerFamiliarity: [4, 24, 120, 500, 3000, 22500, 100000],
-		layerCuriosity: [1, 4, 9, 16, 25, 36, 49],
-		curiosityMult: 0.3,
-		boredomMult: [0.004, 0.0005],
-		boredomCap: 115,
-		idleThreshold: 30,
-		idleBankRatio: [1.35, 0.025],
-		idleStart: 0.0,
-		upgrades: ["fg", "spd", "bdr", "off"],
-		upgradeAnchors: [0.15, 0.35, 0.65],
-	},
-	Incremental: {
-		activeSpeed: [4.5, 0.1],
-		idleSpeed: [3.15, 0.055],
-		idleSpeedRatio: [2.75, 0.075],
-		stepProgress: [18.75, 1.45],
-		layers: [5.35, 0.6],
-		layerStart: [5.4, 0.25],
-		layerStep: [1.75, 0.4],
-//		layerSpeedStart: [0.06, 0.003],
-//		layerSpeedStep: [2.1, 0.075], // quadratic
-        layerSpeed: [0.2, 0.4, 0.7, 1.1, 1.6, 2.25, 3.0, 4.0],
-		layerBonus: [1.2, 1.4, 1.6, 1.9, 2.3, 3, 5, 10, 25],
-		layerFamiliarity: [1.5, 4, 16, 64, 256, 1024, 4096, 16384, 65536, 262144, 1048576],
-		layerCuriosity: [2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048],
-		curiosityMult: 0.3,
-		boredomMult: [0.0018, 0.0003],
-		boredomCap: 65,
-		idleThreshold: 25,
-		idleBankRatio: [1.1, 0.04],
-		idleStart: 0.0,
-		upgrades: ["fg", "spd", "bdr", "off"],
-		upgradeAnchors: [0.25, 0.6, 1.0],
-	},
-	Tycoon: {
-		activeSpeed: [5.5, 0.15],
-		idleSpeed: [2.5, 0.05],
-		idleSpeedRatio: [1.5, 0.05],
-		stepProgress: [21.0, 1.6],
-		layers: [4.4, 0.5],
-		layerStart: [10.2, 0.5],
-		layerStep: [0.3, 0.6],
-//		layerSpeedStart: [0.06, 0.0025],
-//		layerSpeedStep: [2.4, 0.05], // quadratic
-        layerSpeed: [0.15, 0.25, 0.4, 0.6, 0.9],
-		layerBonus: [1.25, 1.75, 2.5, 4.0, 8.0],
-		layerFamiliarity: [3, 30, 300, 3000, 30000],
-		layerCuriosity: [2.5, 5, 10, 20, 40],
-		curiosityMult: 0.2,
-		boredomMult: [0.0015, 0.00025],
-		boredomCap: 80,
-		idleThreshold: 10,
-		idleBankRatio: [0.6, 0.05],
-		idleStart: 0.0,
-		upgrades: ["fg", "spd", "bdr"],
-		upgradeAnchors: [0.15, 0.35, 0.75],
-	},
-	Roguelite: {
-		activeSpeed: [3.0, 0.15],
-		idleSpeed: [0, 0],
-		idleSpeedRatio: [0, 0],
-		stepProgress: [60.0, 5.0],
-		layers: [3, 0],
-		layerStart: [26.7, 2.5],
-		layerStep: [-3.4, 2.2],
-//		layerSpeedStart: [0.19, 0.005],
-//		layerSpeedStep: [2.05, 0.025], // quadratic
-        layerSpeed: [0.15, 0.2, 0.35],
-		layerBonus: [1.15, 1.3, 1.9],
-		layerFamiliarity: [5, 15, 100],
-		layerCuriosity: [1, 15, 100],
-		curiosityMult: 0.5,
-		boredomMult: [0.000275, 0.000015],
-		boredomCap: 60,
-		idleThreshold: 1,
-		idleBankRatio: [0, 0],
-		idleStart: 0.0,
-		upgrades: ["fg", "spd", "bdr"],
-		upgradeAnchors: [0.05, 0.25, 0.7],
-	},
 }
 
 function generateGame(rand, game, genre, forced=null,) {
@@ -282,20 +75,19 @@ function generateGame(rand, game, genre, forced=null,) {
 	igame.penalty = 0;
 	
 	igame.metaMults = {
-		boredom: getGlobalBoredomMult(),
-		boredomCap: getGlobalBoredomCapIncrease(),
-		curiosity: getGlobalCuriosityMult(),
-		familiarity: getGlobalFamiliarityMult(),
-		activeSpeed: getGlobalActiveSpeedMult(),
-		idleSpeed: getGlobalIdleSpeedMult(),
-		idleSpend: getGlobalIdleSpendMult(),
+		boredom: getGlobalBoredomMult(game),
+		boredomCap: getGlobalBoredomCapIncrease(game),
+		curiosity: getGlobalCuriosityMult(game),
+		familiarity: getGlobalFamiliarityMult(game),
+		activeSpeed: getGlobalActiveSpeedMult(game),
+		idleSpeed: getGlobalIdleSpeedMult(game),
+		idleSpend: getGlobalIdleSpendMult(game),
 	}
 	igame.boredomCap = template.boredomCap + igame.metaMults.boredomCap;
 	igame.idleThreshold = template.idleThreshold;
 
 	igame.auto = {
-		pauseFam: "b_s" in game.upgrades && game.upgrades["b_s"].bought > 0, // TODO fix coupling with HTML
-		autoFam: "b_ac" in game.upgrades && game.upgrades["b_ac"].bought > 0,
+		fam: upgradeBoughtAmt(game, "b_s") > 0 ? "pause" : "off"
 	}
 	
 	generateUpgrades(rand, igame, template);
@@ -440,7 +232,7 @@ function canIGameIdle(igame) {
     return !igame.completed && (igame.idleSpending > 0 || igame.idleBank >= (igame.abandoned ? Number.EPSILON : igame.idleThreshold));
 }
 
-function toggleActive(igame, state=null) {
+function toggleActive(game, igame, state=null) {
 	if (igame.active == state) return;
 	if (state == null) state = !igame.active;
 	if (state) {
@@ -448,16 +240,16 @@ function toggleActive(igame, state=null) {
 		igame.active = true;
 //		igame.idle = false;
         active_set.add(igame.id);
-        if (active_set.size > game.activeLimit) {
+        if (active_set.size > game.igameActiveSlots) {
             const first = active_set.values().next().value;
-            toggleActive(igames.find((g)=>g.id==first), false);
+            toggleActive(game, game.igames.find((g)=>g.id==first), false);
             active_set.delete(first)
         }
 		/*
 		active_list.push(igame.id);
-		while (active_list.length > game.activeLimit) {
+		while (active_list.length > game.igameActiveSlots) {
 			toRemove = active_list.shift();
-			toggleActive(igames.find((g)=>g.id==toRemove));
+			toggleActive(game, game.igames.find((g)=>g.id==toRemove));
 		}*/
 	} else {
 		igame.active = false;
@@ -586,7 +378,7 @@ function getIGameBoredomGain(igame) {
 	// Math.sqrt(10 * igames[0].boredomCap * bMult / igames[0].boredomMult / (Math.pow(igames[0].idleBankRatio, 2) + 10))
 }
 
-function calculateIGameStats(igame) {
+function calculateIGameStats(game, igame) {
 	igame.gameProgress[0] = getIGameCurrentProgress(igame);
 	igame.gameProgress[1] = getIGameTotalProgress(igame);
 	igame.curiosityGained = getIGameCuriosityGain(igame);
@@ -599,7 +391,7 @@ function calculateIGameStats(igame) {
 	igame.boredomGained = getIGameBoredomGain(igame);
 	if (!igame.abandoned && igame.boredomGained >= igame.boredomCap) {
 		igame.abandoned = true;
-		toggleActive(igame, false);
+		toggleActive(game, igame, false);
 	}
 	if (igame.abandoned && igame.boredomGained < igame.boredomCap) {
 		igame.abandoned = false;
@@ -608,13 +400,13 @@ function calculateIGameStats(igame) {
 
 function progressIGame(game, igame, delta) {
 	if (igame.completed) {
-		toggleActive(igame, false);
+		toggleActive(game, igame, false);
 		game.idle = false;
 		return;
 	}
 	let canIdle = canIGameIdle(igame);
 	if (igame.abandoned) {
-		if (igame.active) toggleActive(igame, false);
+		if (igame.active) toggleActive(game, igame, false);
 		if (!canIdle) {
 			game.idle = false;
 			return;
@@ -659,7 +451,7 @@ function progressIGame(game, igame, delta) {
 		canAutoPrestige = true;
 		let layerProgress = gameProgress;
 		for (let layerId=0; layerId<igame.layers.length; layerId++) {
-			if (layerProgress > 0 && !hasAutoPrestige(igame, layerId)) {
+			if (layerProgress > 0 && !hasAutoPrestige(game, igame, layerId)) {
 				canAutoPrestige = false;
 				break;
 			}
@@ -667,7 +459,7 @@ function progressIGame(game, igame, delta) {
 		}
 		
 		if (canAutoPrestige) {
-			prestigeIGame(igame, gameProgress);
+			prestigeIGame(game, igame, gameProgress);
 		} else {
 			igame.stepProgress[0] = igame.stepProgress[1];
 			igame.canPrestige = true;
@@ -685,31 +477,30 @@ function checkUpgradesIGame(igame) {
 	for (let [id, upgrade] of Object.entries(igame.upgrades)) {
 		let canUpgrade = !upgrade.isCompleted() && upgrade.canAfford();
 		if (canUpgrade) {
-			if (igame.auto.autoFam) {
+			if (igame.auto.fam == "auto") {
 				upgrade.purchase();
-				if (!igame.auto.pauseFam)
-					continue;
+				if (igame.familiarity[1] - igame.familiarity[2] < 0)
+				    continue;
+                continue;
 			}
 			igame.canUpgrade = igame.canUpgrade || canUpgrade;
 			if (canUpgrade) canUpgradeSet.add(id);
 		}
 	}
-	if (igame.canUpgrade) {
-		if (igame.auto.pauseFam) {
-			let pause = false;
-			if (igame.canUpgradeSet == null) 
-				pause = true;
-			else
-				for (const id of canUpgradeSet)
-					if (!igame.canUpgradeSet.has(id)) {
-						pause = true;
-						break;
-					}
-			if (pause) {
-				igame.idle = false;
-				igame.active = false;
-			}
-		}
+	if (igame.canUpgrade && igame.auto.fam == "pause") {
+        let pause = false;
+        if (igame.canUpgradeSet == null)
+            pause = true;
+        else
+            for (const id of canUpgradeSet)
+                if (!igame.canUpgradeSet.has(id)) {
+                    pause = true;
+                    break;
+                }
+        if (pause) {
+            igame.idle = false;
+            igame.active = false;
+        }
 	}
 	if (igame.canUpgrade) {
 		$(`#${igame.id}`).addClass("has-update");
@@ -719,14 +510,14 @@ function checkUpgradesIGame(igame) {
 	igame.canUpgradeSet = canUpgradeSet;
 }
 
-function hasAutoPrestige(igame, curLayerId) {
-//	return true; // TODO devtest
-	return ("l_ap" in igame.upgrades && igame.upgrades["l_ap"].bought > curLayerId);
+function hasAutoPrestige(game, igame, curLayerId) {
+	return (upgradeBoughtAmt(game, "l_ap") > curLayerId);
+//	return true; // TODO dev
 }
 
-function prestigeIGame(igame, gameProgress) {
+function prestigeIGame(game, igame, gameProgress) {
 	/*if (igame.completed || igame.abandoned) {
-		toggleActive(igame, false);
+		toggleActive(game, igame, false);
 		return;
 	}*/
 	
@@ -751,7 +542,7 @@ function prestigeIGame(igame, gameProgress) {
 		curLayer[0] += nextLayerSteps;
 	}
 	if (igame.completed) {
-		toggleActive(igame, false);
+		toggleActive(game, igame, false);
 		for (let layer of igame.layers) layer[0] = layer[1];
 	}
 }
@@ -764,7 +555,7 @@ function showDetails(igame) {
 	$(`#${igame.id}`).addClass("bg-success-subtle");
 }
 
-function getIGameCardHTML(igame) {
+function getIGameCardHTML(game, igame) {
 	const container = $("<div></div>", {
 		"id": igame.id,
 		"class": "igame row border p-1 mt-2",
@@ -875,7 +666,7 @@ function getIGameCardHTML(igame) {
 		"type": "button",
 		"text": "Play",
 		on: {
-			click: (e)=>{e.stopPropagation(); toggleActive(igame);} // if (igame.active) igame.penalty++;
+			click: (e)=>{e.stopPropagation(); toggleActive(game, igame);} // if (igame.active) igame.penalty++;
 		}
 	});
 	buttons.append(activeButton);
@@ -923,7 +714,7 @@ function getIGameCardHTML(igame) {
 		"type": "button",
 		"text": "Prestige",
 		on: {
-			click: (e)=>{e.stopPropagation(); prestigeIGame(igame, 1);}
+			click: (e)=>{e.stopPropagation(); prestigeIGame(game, igame, 1);}
 		}
 	});
 	buttons.append(prestigeButton);
@@ -1075,14 +866,19 @@ function createIGameUpgradesHTML(igame, container) {
 }
 
 function createIGameAutomationHTML(igame, container) {
-	container.append($(`<div class="text-center"><h5>Attention automation</h5></div>`));
-	container.append(createSwitch(`${igame.id}_auto_pause_fam`, "Pause Active play when Familiarity upgrade available", ()=>{igame.auto.pauseFam=!igame.auto.pauseFam;}));
-	$(`#${igame.id}_auto_pause_fam`).checked = igame.auto.pauseFam;
-	$(`#${igame.id}_auto_pause_fam`).prop("disabled", true);
+	container.append($(`<div class="text-center"><h5>Game automation</h5></div>`));
+	container.append(createRadioButtons(`${igame.id}_auto_upgrades`, "Upgrades", ["Off", "Pause", "Auto"], ["off", "pause", "auto"], (e) => {
+	    igame.auto.fam = e.target.value;
+	}));
+	setRadioState(`${igame.id}_auto_upgrades`, igame.auto.fam, container);
 
-	container.append(createSwitch(`${igame.id}_auto_upg_fam`, "Automatically purchase Familiarity upgrades*", ()=>{igame.auto.autoFam=!igame.auto.autoFam;}));
-	$(`#${igame.id}_auto_upg_fam`).checked = igame.auto.autoFam;
-	$(`#${igame.id}_auto_upg_fam`).prop("disabled", true);
+//	container.append(createSwitch(`${igame.id}_auto_pause_fam`, "Pause Active play when Familiarity upgrade available", ()=>{igame.auto.pauseFam=!igame.auto.pauseFam;}));
+//	$(`#${igame.id}_auto_pause_fam`).checked = igame.auto.pauseFam;
+//	$(`#${igame.id}_auto_pause_fam`).prop("disabled", true);
+
+//	container.append(createSwitch(`${igame.id}_auto_upg_fam`, "Automatically purchase Familiarity upgrades", ()=>{igame.auto.autoFam=!igame.auto.autoFam;}));
+//	$(`#${igame.id}_auto_upg_fam`).checked = igame.auto.autoFam;
+//	$(`#${igame.id}_auto_upg_fam`).prop("disabled", true);
 	//container.append($("<p><i>*The default order may not be optimal.</i></p>"))
 }
 
@@ -1165,12 +961,12 @@ function updateDetailsView(game) {
 		
 		for (let i=0; i<igame.layers.length; i++) {
 			layer = igame.layers[i];
-			if ("b_scp" in game.upgrades && game.upgrades["b_scp"].bought > 0)
+			if (upgradeBoughtAmt(game, "b_scp") > 0)
 				$(`#${igame.id}_details_l${i+1}`).text(`${layer[0]}/${layer[1]} (+${((igame.layerSpeed[i] * layer[0] + layer[0] * layer[0] / 10) * 100).toFixed(0)}%)`); //${igame.layerProgress[i] ? igame.layerBonus[i] : 1.0}
 			else
 				$(`#${igame.id}_details_l${i+1}`).text(`${layer[0]}/${layer[1]}`);
 		}
-		if ("b_scp" in game.upgrades && game.upgrades["b_scp"].bought > 0) {
+		if (upgradeBoughtAmt(game, "b_scp") > 0) {
 			$(`#${igame.id}_details_prestige_speed_container`).show();
 			$(`#${igame.id}_details_prestige_speed`).text('x' + getIGamePrestigeSpeedMult(igame).toFixed(2));
 		}
@@ -1196,12 +992,12 @@ function updateDetailsView(game) {
 		
 		// Automation
 		if (
-			"b_s" in game.upgrades && game.upgrades["b_s"].bought > 0 ||
-			"b_ac" in game.upgrades  && game.upgrades["b_ac"].bought > 0
+			upgradeBoughtAmt(game, "b_s") > 0 ||
+			upgradeBoughtAmt(game, "b_ac") > 0
 			) {
 			$(`#${igame.id}_details_tab_automation`).removeClass("blur").prop("disabled", false);
-            $(`#${igame.id}_auto_pause_fam`).prop("disabled", !("b_s" in game.upgrades && game.upgrades["b_s"].bought > 0));
-            $(`#${igame.id}_auto_upg_fam`).prop("disabled", !("b_ac" in game.upgrades && game.upgrades["b_ac"].bought > 0));
+            $(`#${igame.id}_auto_upgrades_1`).prop("disabled", !(upgradeBoughtAmt(game, "b_s") > 0));
+            $(`#${igame.id}_auto_upgrades_2`).prop("disabled", !(upgradeBoughtAmt(game, "b_ac") > 0));
         }
 	}
 }

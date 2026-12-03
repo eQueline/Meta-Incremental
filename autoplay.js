@@ -1,4 +1,4 @@
-function autoBaseTasks(igame) {
+function autoBaseTasks(game, igame) {
 	if (igame.completed) return true;
 	/*if (igame.abandoned) {
 		if (!igame.idle && canIGameIdle(igame)) {
@@ -7,7 +7,7 @@ function autoBaseTasks(igame) {
 		}
 	}*/
 	if (igame.canPrestige) {
-		prestigeIGame(igame, 1);
+		prestigeIGame(game, igame, 1);
 	}
 	return false;
 }
@@ -37,7 +37,7 @@ function autoStrategyWorst(game, autoGame) {
 		if (game.igames.length == 0) return true;
 		igame = game.igames[game.igames.length-1];
 	}
-	if (autoBaseTasks(igame)) return;
+	if (autoBaseTasks(game, igame)) return;
 
 	if (igame.abandoned) {
 	    toggleIdle(igame, true);
@@ -58,7 +58,7 @@ function autoStrategyNaive(game, autoGame) {
 		if (game.igames.length == 0) return true;
 		igame = game.igames[game.igames.length-1];
 	}
-	if (autoBaseTasks(igame)) return;
+	if (autoBaseTasks(game, igame)) return;
 	
 	if (autoPurchase(igame, "l_ap")) return;
 	if (autoPurchase(igame, "fg")) return;
@@ -83,7 +83,7 @@ function autoStrategyBest(game, autoGame) {
 		if (game.igames.length == 0) return true;
 		igame = game.igames[game.igames.length-1];
 	}
-	if (autoBaseTasks(igame)) return;
+	if (autoBaseTasks(game, igame)) return;
 
     // Immediate bdr|spd
 	if (autoPurchase(igame, "bdr")) return;
