@@ -299,7 +299,7 @@ function init() {
 	requestAnimationFrame((ts) => {gameLoop(ts, null, game);});
 }
 
-gs = 20;
+gs = 1;
 let testAmt = 90;
 let autoPlay = false;
 let autoInit = false;
