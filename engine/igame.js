@@ -1078,9 +1078,11 @@ function createIGameAutomationHTML(igame, container) {
 	container.append($(`<div class="text-center"><h5>Attention automation</h5></div>`));
 	container.append(createSwitch(`${igame.id}_auto_pause_fam`, "Pause Active play when Familiarity upgrade available", ()=>{igame.auto.pauseFam=!igame.auto.pauseFam;}));
 	$(`#${igame.id}_auto_pause_fam`).checked = igame.auto.pauseFam;
-	
+	$(`#${igame.id}_auto_pause_fam`).prop("disabled", true);
+
 	container.append(createSwitch(`${igame.id}_auto_upg_fam`, "Automatically purchase Familiarity upgrades*", ()=>{igame.auto.autoFam=!igame.auto.autoFam;}));
 	$(`#${igame.id}_auto_upg_fam`).checked = igame.auto.autoFam;
+	$(`#${igame.id}_auto_upg_fam`).prop("disabled", true);
 	//container.append($("<p><i>*The default order may not be optimal.</i></p>"))
 }
 
@@ -1196,9 +1198,11 @@ function updateDetailsView(game) {
 		if (
 			"b_s" in game.upgrades && game.upgrades["b_s"].bought > 0 ||
 			"b_ac" in game.upgrades  && game.upgrades["b_ac"].bought > 0
-			)
+			) {
 			$(`#${igame.id}_details_tab_automation`).removeClass("blur").prop("disabled", false);
-		
+            $(`#${igame.id}_auto_pause_fam`).prop("disabled", !("b_s" in game.upgrades && game.upgrades["b_s"].bought > 0));
+            $(`#${igame.id}_auto_upg_fam`).prop("disabled", !("b_ac" in game.upgrades && game.upgrades["b_ac"].bought > 0));
+        }
 	}
 }
 

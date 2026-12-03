@@ -124,7 +124,7 @@ function refreshGames(rand) {
 	rand = randGen(rand*999999999);
 	if (game.igames.length == 0) {
 		game.nextGames.push(generateGame(rand, game, "Simulator", {
-			layers: 3,
+			layers: 4,
 			layerStart: 5,
 			layerStep: 3,
 			activeSpeed: 4.0,
@@ -347,7 +347,7 @@ function gameLoop(ts, lastTime, game) {
 		createCuriosityUpgradesHTML(game, $("#c_upgrades"));
 	}
 	
-	game.igameSlots = 1000;
+	game.igameSlots = 1;
 	if ("c_igr" in game.upgrades && game.upgrades["c_igr"].bought > 0)
 	    game.igameSlots += 1; 
 	    
@@ -355,7 +355,7 @@ function gameLoop(ts, lastTime, game) {
 	if ("c_sc" in game.upgrades && game.upgrades["c_sc"].bought > 0)
 	    game.igameDiscoveryCount += 1;
 
-    game.activeLimit = 1000;
+    game.activeLimit = 1;
     if ("c_cf" in game.upgrades && game.upgrades["c_cf"].bought > 0)
 	    game.activeLimit += 1;
 	
